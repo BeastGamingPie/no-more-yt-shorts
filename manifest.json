@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "No More YT Shorts",
+    "version": "1.0.0",
+    "description": "Completely removes Youtube Shorts from feed, search & videos",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "anti-yt-shorts@beastgamingpie.lol",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    },
+    "host_permissions": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+            "css": ["styles.css"],
+            "run_at": "document_start"
+        }
+    ]
+}
